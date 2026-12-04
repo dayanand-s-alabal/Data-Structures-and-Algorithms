@@ -9,8 +9,8 @@ class Solution {
         long a = Math.abs((long)dividend);
         long b = Math.abs((long)divisor);
         int result = 0;
-        while( a >= b){
-            a -= b;
+        while(a >= b){
+            a-=b;
             result++;
         }
         if(divisor < 0 ^ dividend < 0){
