@@ -8,14 +8,23 @@ class Solution {
         }
         long a = Math.abs((long)dividend);
         long b = Math.abs((long)divisor);
-        int result = 0;
+        boolean negative = (dividend > 0) ^ (divisor > 0);
+
+        long result = 0;
         while(a >= b){
-            a-=b;
-            result++;
+            long temp = b;
+            long multiple = 1;
+            while(a>=(temp << 1)){
+                temp = temp << 1;
+                multiple = multiple << 1;
+            }
+            a = a - temp;
+            result = result + multiple;
         }
-        if(divisor < 0 ^ dividend < 0){
+        if(negative){
             result = -result;
         }
-        return result;
+        
+        return (int)result;
     }
 }
