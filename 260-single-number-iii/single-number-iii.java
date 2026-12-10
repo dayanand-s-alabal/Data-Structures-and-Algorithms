@@ -1,22 +1,35 @@
 class Solution {
     public int[] singleNumber(int[] nums) {
-        if(nums.length <= 2){
-            return nums;
-        }
-        int diff = 0;
+        // if(nums.length <= 2){
+        //     return nums;
+        // }
+        // int diff = 0;
+        // for(int num : nums){
+        //     diff^=num;
+        // }
+        // diff&=-diff;
+        // int[] ret = {0,0};
+        // for(int num : nums){
+        //     if((num & diff) == 0){
+        //         ret[0]^=num;
+        //     }else{
+        //         ret[1]^=num;
+        //     }
+        // }
+        // return ret;
+        long xorr = 0;
         for(int num : nums){
-            diff^=num;
+            xorr ^= num;
         }
-        diff&=-diff;
-
-        int[] rets = {0,0};
+        int rightMost = (int)(xorr & -xorr);
+        int b1 = 0,b2 = 0;
         for(int num : nums){
-            if((num & diff) == 0){
-                rets[0]^=num;
+            if((num & rightMost) != 0){
+                b1^=num;
             }else{
-                rets[1]^=num;
+                b2^=num;
             }
         }
-        return rets;
+        return new int[]{b1,b2};
     }
 }
