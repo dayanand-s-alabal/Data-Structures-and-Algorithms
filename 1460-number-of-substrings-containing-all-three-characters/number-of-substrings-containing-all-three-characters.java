@@ -39,17 +39,32 @@
 // We use HashMap to solve this
 class Solution{
     public int numberOfSubstrings(String s){
-        Map<Character,Integer> map = new HashMap<>();
-        map.put('a',-1);
-        map.put('b',-1);
-        map.put('c',-1);
+        // Map<Character,Integer> map = new HashMap<>();
+        // map.put('a',-1);
+        // map.put('b',-1);
+        // map.put('c',-1);
+        // int count = 0;
+        // for(int i = 0;i<s.length();i++){
+        //     char ch = s.charAt(i);
+        //     map.put(ch,i);
+        //     if(map.get('a') != -1 && map.get('b')!=-1 && map.get('c')!=-1){
+        //         int lower = Math.min(Math.min(map.get('a'),map.get('b')),map.get('c'));
+        //         count = count+lower+1;
+        //     }
+        // }
+        int[] frequency = new int[3];
         int count = 0;
+        for(int i = 0;i<3;i++){
+            frequency[i] = -1;
+        }
         for(int i = 0;i<s.length();i++){
             char ch = s.charAt(i);
-            map.put(ch,i);
-            if(map.get('a') != -1 && map.get('b')!=-1 && map.get('c')!=-1){
-                int lower = Math.min(Math.min(map.get('a'),map.get('b')),map.get('c'));
-                count = count+lower+1;
+            int index = ch - 'a';
+            frequency[index] = i;
+            if(frequency[0]!=-1&&frequency[1]!=-1&&frequency[2]!=-1){
+                
+                int lower = Arrays.stream(frequency).min().getAsInt();
+                count = count + lower + 1;
             }
         }
         return count;
