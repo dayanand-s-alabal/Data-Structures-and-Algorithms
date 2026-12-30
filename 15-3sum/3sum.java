@@ -43,8 +43,8 @@ class Solution {
         // Optimal Approach
         Arrays.sort(nums);
         List<List<Integer>> retSet = new ArrayList<>();
-        for(int fixed = 0;fixed < n -2;fixed++){
-            if(fixed > 0 && nums[fixed] == nums[fixed -1]){
+        for(int fixed = 0;fixed < nums.length-2;fixed++){
+            if(fixed > 0 && nums[fixed] == nums[fixed-1]){
                 continue;
             }
             int left = fixed + 1;
@@ -52,11 +52,10 @@ class Solution {
             while(left < right){
                 int sum = nums[fixed] + nums[left] + nums[right];
                 if(sum == 0){
-                    List<Integer> list = new ArrayList<>(
-                        Arrays.asList(
-                            nums[fixed],nums[left],nums[right]
-                        )
-                    );
+                    List<Integer> list = new ArrayList<>();
+                    list.add(nums[fixed]);
+                    list.add(nums[left]);
+                    list.add(nums[right]);
                     Collections.sort(list);
                     retSet.add(list);
                     left++;
